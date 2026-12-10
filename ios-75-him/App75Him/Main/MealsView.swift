@@ -174,33 +174,29 @@ struct MealsView: View {
 
     private var weekStrip: some View {
         let cal = Calendar.current
-        return HStack(spacing: 6) {
+        return HStack(spacing: 8) {
             ForEach(weekDates, id: \.self) { date in
                 let selected = cal.isDate(date, inSameDayAs: selectedDate)
-                let today = cal.isDateInToday(date)
                 Button {
                     Haptics.select()
                     withAnimation(.spring(duration: 0.3)) { selectedDate = date }
                 } label: {
-                    VStack(spacing: 4) {
+                    VStack(spacing: 2) {
                         Text(shortWeekday(date))
-                            .font(.system(size: 11, weight: .medium))
+                            .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(selected ? Theme.onInk.opacity(0.7) : Theme.muted)
                         Text("\(cal.component(.day, from: date))")
-                            .font(.serif(15, weight: .semibold))
+                            .font(.serif(14, weight: .semibold))
                             .foregroundStyle(selected ? Theme.onInk : Theme.ink)
-                        Circle()
-                            .fill(today ? (selected ? Theme.onInk : Theme.ink) : .clear)
-                            .frame(width: 4, height: 4)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
+                    .padding(.vertical, 6)
                     .background(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
                             .fill(selected ? Theme.ink : Theme.card)
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
                             .strokeBorder(selected ? .clear : Theme.hairline, lineWidth: 1)
                     )
                 }
