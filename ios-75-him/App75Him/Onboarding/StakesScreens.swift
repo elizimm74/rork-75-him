@@ -92,8 +92,9 @@ struct DayClockScreen: View {
             }
             VStack(spacing: 0) {
                 VStack(spacing: 0) {
-                    Headline("Day 75 *comes*", size: 34, color: .white, alignment: .center)
-                    Headline("**either way.**", size: 34, color: .white, alignment: .center)
+                    Group { Text("Day 75 ").font(.system(size: 38, weight: .bold)) + Text("comes").font(.system(size: 38, weight: .regular).italic()) + Text("\neither way.").font(.system(size: 38, weight: .bold)) }
+                        .foregroundStyle(.white).multilineTextAlignment(.center).tracking(-0.8)
+                        .shadow(color: .black.opacity(0.5), radius: 8)
                 }
                 .padding(.top, 22)
                 Spacer(minLength: 0)

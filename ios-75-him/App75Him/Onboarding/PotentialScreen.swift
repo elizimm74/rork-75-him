@@ -49,7 +49,9 @@ struct PotentialScreen: View {
 
     private var content: some View {
         VStack(spacing: 0) {
-            Headline("Day 75 *comes*\n**either way.**", size: 34, alignment: .center)
+            Group { Text("Day 75 ").font(.system(size: 38, weight: .bold)) + Text("comes").font(.system(size: 38, weight: .regular).italic()) + Text("\neither way.").font(.system(size: 38, weight: .bold)) }
+                .foregroundStyle(.white).multilineTextAlignment(.center).tracking(-0.8)
+                .shadow(color: .black.opacity(0.5), radius: 8)
                 .padding(.horizontal, 36)
                 .padding(.top, 64)
 
