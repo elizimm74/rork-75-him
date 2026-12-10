@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "meal_pb_banana.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

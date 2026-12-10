@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "meal_tuna_egg_toast.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

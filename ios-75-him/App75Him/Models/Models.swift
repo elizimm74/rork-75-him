@@ -109,6 +109,10 @@ nonisolated struct AppData: Codable, Sendable {
     var workoutLogs: [WorkoutLog] = []
     var savedMeals: Set<String> = []
     var progressLog: [ProgressPhoto]? = nil
+    /// dateKey ("yyyy-MM-dd") -> [MealSlot.rawValue: meal.id]
+    var mealPlanOverrides: [String: [String: String]]? = nil
+    /// dateKey ("yyyy-MM-dd") -> [MealSlot.rawValue: FoodEntry.id]
+    var loggedPlanSlots: [String: [String: UUID]]? = nil
 
     static let defaultTasks: [ChallengeTask] = [
         ChallengeTask(title: "Complete today's workout", emoji: "🏋️"),

@@ -258,6 +258,54 @@ final class AppStore {
             data.savedMeals.insert(mealID)
         }
     }
+
+    // MARK: Meal plan
+
+    func plannedMeal(for slot: MealSlot, on date: Date) -> Meal {
+        let key = Self.key(for: date)
+        if let overrideID = data.mealPlanOverrides?[key]?[slot.rawValue],
+           let meal = MealCatalog.meal(id: overrideID) {
+            return meal
+        }
+        let dayOfYear = Calendar.current.ordinality(of: .day, in: .year, for: date) ?? 1
+        return MealCatalog.defaultMeal(for: slot, dayOfYear: dayOfYear)
+    }
+
+    func swapMeal(_ meal: Meal, in slot: MealSlot, on date: Date) {
+        let key = Self.key(for: date)
+        var map = data.mealPlanOverrides ?? [:]
+        var dayMap = map[key] ?? [:]
+        dayMap[slot.rawValue] = meal.id
+        map[key] = dayMap
+        data.mealPlanOverrides = map
+    }
+
+    func loggedEntryID(for slot: MealSlot, on date: Date) -> UUID? {
+        data.loggedPlanSlots?[Self.key(for: date)]?[slot.rawValue]
+    }
+
+    func setLoggedEntry(_ entryID: UUID?, for slot: MealSlot, on date: Date) {
+        let key = Self.key(for: date)
+        var map = data.loggedPlanSlots ?? [:]
+        var dayMap = map[key] ?? [:]
+        if let entryID {
+            dayMap[slot.rawValue] = entryID
+        } else {
+            dayMap.removeValue(forKey: slot.rawValue)
+        }
+        map[key] = dayMap
+        data.loggedPlanSlots = map
+    }
+
+    func plannedTotals(on date: Date) -> MacroTotals {
+        MealSlot.allCases.reduce(into: MacroTotals()) { totals, slot in
+            let meal = plannedMeal(for: slot, on: date)
+            totals.kcal += meal.kcal
+            totals.protein += Double(meal.protein)
+            totals.carbs += Double(meal.carbs)
+            totals.fat += Double(meal.fat)
+        }
+    }
 }
 
 extension AppStore {
