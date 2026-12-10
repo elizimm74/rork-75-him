@@ -80,9 +80,9 @@ struct DayClockScreen: View {
             }
             .ignoresSafeArea()
             LinearGradient(stops: [.init(color: .black.opacity(0.7), location: 0),
-                                   .init(color: .black.opacity(0.0), location: 0.25),
-                                   .init(color: .black.opacity(0.15), location: 0.4),
-                                   .init(color: .black.opacity(0.9), location: 0.62),
+                                   .init(color: .black.opacity(0.15), location: 0.25),
+                                   .init(color: .black.opacity(0.52), location: 0.45),
+                                   .init(color: .black.opacity(0.82), location: 0.68),
                                    .init(color: .black, location: 1)],
                            startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
@@ -96,7 +96,8 @@ struct DayClockScreen: View {
                     column("WITH 75 HIM", with, good: true)
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, 14)
+
+                Spacer(minLength: 0)
 
                 ContinueBar(title: "Start today", enabled: true, action: onContinue)
             }

@@ -32,9 +32,9 @@ struct PotentialScreen: View {
             }
             .ignoresSafeArea()
             LinearGradient(stops: [.init(color: .black.opacity(0.7), location: 0),
-                                   .init(color: .black.opacity(0.0), location: 0.25),
-                                   .init(color: .black.opacity(0.15), location: 0.4),
-                                   .init(color: .black.opacity(0.9), location: 0.62),
+                                   .init(color: .black.opacity(0.15), location: 0.25),
+                                   .init(color: .black.opacity(0.52), location: 0.45),
+                                   .init(color: .black.opacity(0.82), location: 0.68),
                                    .init(color: .black, location: 1)],
                            startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
@@ -62,7 +62,8 @@ struct PotentialScreen: View {
             .padding(.horizontal, 20)
             .opacity(shown ? 1 : 0)
             .offset(y: shown ? 0 : 16)
-            .padding(.bottom, 14)
+
+            Spacer(minLength: 0)
 
             ContinueBar(title: "Show me my plan", enabled: true, action: onContinue)
         }
