@@ -5,16 +5,17 @@ struct MainTabView: View {
     @Environment(AppStore.self) private var store
 
     var body: some View {
-        // Native tab bar: Apple's own Liquid Glass on iOS 26, system bar on older iOS.
-        TabView(selection: $selection) {
-            Tab("Workout", systemImage: "dumbbell", value: 1) { WorkoutView() }
-            Tab("Recipes", systemImage: "fork.knife", value: 2) { MealsView() }
-            Tab("Home", systemImage: "house", value: 0) { HomeView() }
-            Tab("Chat", systemImage: "bubble.left.and.bubble.right", value: 3) { CommunityView() }
-            Tab("Profile", systemImage: "person", value: 4) { ProfileView() }
+        Group {
+            switch selection {
+            case 1: WorkoutView()
+            case 2: MealsView()
+            case 3: CommunityView()
+            case 4: ProfileView()
+            default: HomeView()
+            }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .tint(Theme.ink)
-        .toolbarVisibility(.hidden, for: .tabBar)
         .safeAreaInset(edge: .bottom, spacing: 0) { bar }
         .onChange(of: selection) { _, _ in Haptics.select() }
         .onChange(of: store.requestedTab) { _, t in
@@ -66,8 +67,8 @@ extension MainTabView {
         .glassCapsule()
         .shadow(color: .black.opacity(0.10), radius: 14, y: 4)
         .padding(.horizontal, 16)
-        .padding(.top, 16)
-        .padding(.bottom, 4)
+        .padding(.top, 14)
+        .padding(.bottom, 0)
     }
 }
 
