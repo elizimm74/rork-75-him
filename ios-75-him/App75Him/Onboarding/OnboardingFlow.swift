@@ -664,7 +664,8 @@ private struct SleepSlider: View {
             let speed = 2.2 + intensity * 3.4
             let bounce = (sin(t * speed) + 1) / 2
             let pulse = (sin(t * (speed * 1.45) + 1.1) + 1) / 2
-            let shift = (sin(t * (1.8 + intensity * 2.4)) + 1) / 2
+            let flow = (t * (0.55 + intensity * 0.95)).truncatingRemainder(dividingBy: 1)
+            let sweepX = -0.45 + flow * 1.9
 
             GeometryReader { geo in
                 let w = geo.size.width
@@ -683,11 +684,11 @@ private struct SleepSlider: View {
                             LinearGradient(
                                 stops: [
                                     .init(color: Color(white: 0.96), location: 0),
-                                    .init(color: Color(white: 0.56 + 0.30 * intensity * bounce), location: max(0.08, min(0.92, 0.25 + 0.55 * shift))),
-                                    .init(color: Color(white: 0.32 + 0.52 * intensity * (0.45 + 0.55 * pulse)), location: 1)
+                                    .init(color: Color(white: 0.56 + 0.28 * intensity * bounce), location: 0.55),
+                                    .init(color: Color(white: 0.34 + 0.52 * intensity * (0.45 + 0.55 * pulse)), location: 1)
                                 ],
-                                startPoint: .leading,
-                                endPoint: .trailing
+                                startPoint: .bottomLeading,
+                                endPoint: .topTrailing
                             )
                         )
                         .overlay {
@@ -696,11 +697,11 @@ private struct SleepSlider: View {
                                     LinearGradient(
                                         colors: [
                                             .clear,
-                                            Color.white.opacity(0.18 + 0.55 * intensity * bounce),
+                                            Color.white.opacity(0.22 + 0.58 * intensity * (0.6 + 0.4 * bounce)),
                                             .clear
                                         ],
-                                        startPoint: UnitPoint(x: -0.3 + shift * 1.1, y: 0.5),
-                                        endPoint: UnitPoint(x: 0.2 + shift * 1.1, y: 0.5)
+                                        startPoint: UnitPoint(x: sweepX, y: 1.0),
+                                        endPoint: UnitPoint(x: sweepX + 0.35, y: 0.0)
                                     )
                                 )
                                 .blendMode(.plusLighter)
