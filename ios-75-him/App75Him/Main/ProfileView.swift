@@ -3,7 +3,6 @@ import PhotosUI
 
 struct ProfileView: View {
     @Environment(AppStore.self) private var store
-    @State private var tab = 0
     @State private var avatarPick: PhotosPickerItem?
     @State private var editingBio = false
     @State private var bioDraft = ""
@@ -16,7 +15,6 @@ struct ProfileView: View {
     @State private var showSource = false
     @State private var showLibrary = false
     @State private var confirmReset = false
-    @Namespace private var underline
 
     private var handle: String {
         "@" + store.data.profile.name.lowercased().replacingOccurrences(of: " ", with: "")
@@ -93,21 +91,23 @@ struct ProfileView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 24)
 
-                HStack(spacing: 28) {
-                    tabButton("Profile", 0)
-                    tabButton("Progress", 1)
-                    tabButton("Wall", 2)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.top, 24)
-                .overlay(alignment: .bottom) { Rectangle().fill(Theme.hairline).frame(height: 1) }
-                .padding(.horizontal, 20)
+                Rectangle()
+                    .fill(Theme.hairline)
+                    .frame(height: 1)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 22)
 
-                Group {
-                    if tab == 0 { profileTab } else if tab == 1 { progressTab } else { wallTab }
-                }
-                .padding(.top, 16)
-                .transition(.opacity)
+                profileSection
+                    .padding(.top, 8)
+
+                Rectangle()
+                    .fill(Theme.hairline)
+                    .frame(height: 1)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 12)
+
+                progressSection
+                    .padding(.top, 20)
             }
             .padding(.bottom, 30)
         }
@@ -133,25 +133,9 @@ struct ProfileView: View {
         .frame(maxWidth: .infinity)
     }
 
-    private func tabButton(_ title: String, _ index: Int) -> some View {
-        Button {
-            Haptics.select()
-            withAnimation(.spring(duration: 0.3)) { tab = index }
-        } label: {
-            Text(title)
-                .font(.serif(16, weight: tab == index ? .semibold : .regular))
-                .foregroundStyle(tab == index ? Theme.ink : Theme.muted)
-                .padding(.bottom, 12)
-                .overlay(alignment: .bottom) {
-                    if tab == index { Rectangle().fill(Theme.ink).frame(height: 2).matchedGeometryEffect(id: "u", in: underline) }
-                }
-        }
-        .buttonStyle(.plain)
-    }
-
     private let angles = ["Front", "Side", "Back"]
 
-    private var progressTab: some View {
+    private var progressSection: some View {
         let cal = Calendar.current
         let photos = store.progressPhotos
         let days = Array(Set(photos.map { cal.startOfDay(for: $0.date) })).sorted(by: >)
@@ -258,7 +242,7 @@ struct ProfileView: View {
         .buttonStyle(PressableStyle())
     }
 
-    private var profileTab: some View {
+    private var profileSection: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
                 Image(systemName: "checkmark.seal.fill").font(.serif(22)).foregroundStyle(Theme.ink)
@@ -303,35 +287,6 @@ struct ProfileView: View {
             }
         }
         .padding(.horizontal, 20)
-    }
-
-    private var wallTab: some View {
-        let proofs = store.allProofs
-        return Group {
-            if proofs.isEmpty {
-                VStack(spacing: 8) {
-                    Image(systemName: "photo.on.rectangle.angled").font(.serif(30)).foregroundStyle(Theme.muted)
-                    Headline("Your **wall** is *empty*", size: 22)
-                    Text("Add proof photos to your daily tasks.\nThey'll collect here, day after day.")
-                        .font(.serif(13)).foregroundStyle(Theme.muted)
-                        .multilineTextAlignment(.center)
-                }
-                .padding(.top, 40)
-            } else {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 3), count: 3), spacing: 3) {
-                    ForEach(proofs, id: \.self) { file in
-                        if let image = AppStore.loadImage(file) {
-                            Color.clear
-                                .aspectRatio(0.8, contentMode: .fit)
-                                .overlay(Image(uiImage: image).resizable().scaledToFill())
-                                .clipped()
-                        }
-                    }
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .padding(.horizontal, 12)
-            }
-        }
     }
 }
 
