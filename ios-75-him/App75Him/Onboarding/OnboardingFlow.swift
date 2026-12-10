@@ -646,7 +646,7 @@ private struct TickSlider: View {
     }
 }
 
-/// Thick pill slider for the sleep screen with a vibrant bouncing silver-gray glow that intensifies toward the right.
+/// Thick pill slider for the sleep screen with a static white-to-gray gradient that intensifies toward the right.
 private struct SleepSlider: View {
     let hours: Double?
     let onChange: (Double) -> Void
@@ -658,100 +658,76 @@ private struct SleepSlider: View {
     }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 60.0)) { ctx in
-            let t = ctx.date.timeIntervalSinceReferenceDate
-            let intensity = frac
-            let speed = 2.2 + intensity * 3.4
-            let bounce = (sin(t * speed) + 1) / 2
-            let pulse = (sin(t * (speed * 1.45) + 1.1) + 1) / 2
-            let flow = (t * (0.55 + intensity * 0.95)).truncatingRemainder(dividingBy: 1)
-            let sweepX = -0.45 + flow * 1.9
+        let intensity = frac
 
-            GeometryReader { geo in
-                let w = geo.size.width
-                let trackH: CGFloat = 24
-                let thumbD: CGFloat = 34
-                let fillW = max(trackH, w * intensity)
+        GeometryReader { geo in
+            let w = geo.size.width
+            let trackH: CGFloat = 24
+            let thumbD: CGFloat = 34
+            let fillW = max(trackH, w * intensity)
 
-                ZStack(alignment: .leading) {
-                    Capsule()
-                        .fill(Color.white.opacity(0.16))
-                        .overlay(Capsule().stroke(Color.white.opacity(0.22), lineWidth: 1))
-                        .frame(height: trackH)
+            ZStack(alignment: .leading) {
+                Capsule()
+                    .fill(Color.white.opacity(0.16))
+                    .overlay(Capsule().stroke(Color.white.opacity(0.22), lineWidth: 1))
+                    .frame(height: trackH)
 
-                    Capsule()
-                        .fill(
-                            LinearGradient(
-                                stops: [
-                                    .init(color: Color(white: 0.96), location: 0),
-                                    .init(color: Color(white: 0.56 + 0.28 * intensity * bounce), location: 0.55),
-                                    .init(color: Color(white: 0.34 + 0.52 * intensity * (0.45 + 0.55 * pulse)), location: 1)
-                                ],
-                                startPoint: .bottomLeading,
-                                endPoint: .topTrailing
-                            )
+                Capsule()
+                    .fill(
+                        LinearGradient(
+                            stops: [
+                                .init(color: Color(white: 0.96), location: 0),
+                                .init(color: Color(white: 0.62 + 0.14 * intensity), location: 0.55),
+                                .init(color: Color(white: 0.36 + 0.32 * intensity), location: 1)
+                            ],
+                            startPoint: .bottomLeading,
+                            endPoint: .topTrailing
                         )
-                        .overlay {
-                            Capsule()
-                                .fill(
-                                    LinearGradient(
-                                        colors: [
-                                            .clear,
-                                            Color.white.opacity(0.22 + 0.58 * intensity * (0.6 + 0.4 * bounce)),
-                                            .clear
-                                        ],
-                                        startPoint: UnitPoint(x: sweepX, y: 1.0),
-                                        endPoint: UnitPoint(x: sweepX + 0.35, y: 0.0)
-                                    )
-                                )
-                                .blendMode(.plusLighter)
-                        }
-                        .overlay(
-                            Capsule()
-                                .stroke(Color.white.opacity(0.25 + 0.45 * intensity * pulse), lineWidth: 1)
-                        )
-                        .frame(width: fillW, height: trackH)
-                        .scaleEffect(y: 1 + (dragging ? 0.08 : 0) + 0.06 * intensity * bounce, anchor: .center)
-                        .shadow(
-                            color: Color(white: 0.72 + 0.28 * bounce).opacity(0.18 + 0.62 * intensity),
-                            radius: 6 + 16 * intensity * (0.65 + 0.35 * bounce)
-                        )
+                    )
+                    .overlay(
+                        Capsule()
+                            .stroke(Color.white.opacity(0.25 + 0.3 * intensity), lineWidth: 1)
+                    )
+                    .frame(width: fillW, height: trackH)
+                    .shadow(
+                        color: Color(white: 0.8).opacity(0.15 + 0.45 * intensity),
+                        radius: 6 + 10 * intensity
+                    )
 
-                    Circle()
-                        .fill(
-                            RadialGradient(
-                                colors: [Color.white, Color(white: 0.86 - 0.14 * intensity * (1 - bounce))],
-                                center: .topLeading,
-                                startRadius: 2,
-                                endRadius: thumbD
-                            )
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [Color.white, Color(white: 0.82)],
+                            center: .topLeading,
+                            startRadius: 2,
+                            endRadius: thumbD
                         )
-                        .overlay(Circle().stroke(Color.white.opacity(0.85), lineWidth: 1.5))
-                        .frame(width: thumbD, height: thumbD)
-                        .scaleEffect(dragging ? 1.12 : (1 + 0.05 * intensity * bounce))
-                        .shadow(color: .black.opacity(0.35), radius: 6, y: 2)
-                        .shadow(color: Color.white.opacity(0.2 + 0.55 * intensity * pulse), radius: 8 + 8 * intensity)
-                        .offset(x: max(0, min(w - thumbD, w * intensity - thumbD / 2)))
-                        .opacity(hours == nil ? 0.55 : 1)
-                }
-                .frame(height: 44)
-                .contentShape(Rectangle())
-                .gesture(
-                    DragGesture(minimumDistance: 0)
-                        .onChanged { v in
-                            if !dragging { dragging = true }
-                            let f = max(0, min(1, v.location.x / w))
-                            let h = 4 + (f * 6 * 2).rounded() / 2
-                            onChange(h)
-                        }
-                        .onEnded { _ in
-                            dragging = false
-                        }
-                )
+                    )
+                    .overlay(Circle().stroke(Color.white.opacity(0.85), lineWidth: 1.5))
+                    .frame(width: thumbD, height: thumbD)
+                    .scaleEffect(dragging ? 1.08 : 1)
+                    .shadow(color: .black.opacity(0.35), radius: 6, y: 2)
+                    .shadow(color: Color.white.opacity(0.18 + 0.35 * intensity), radius: 6 + 6 * intensity)
+                    .offset(x: max(0, min(w - thumbD, w * intensity - thumbD / 2)))
+                    .opacity(hours == nil ? 0.55 : 1)
             }
             .frame(height: 44)
-            .animation(.spring(response: 0.34, dampingFraction: 0.55), value: hours)
-            .animation(.spring(response: 0.28, dampingFraction: 0.52), value: dragging)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { v in
+                        if !dragging { dragging = true }
+                        let f = max(0, min(1, v.location.x / w))
+                        let h = 4 + (f * 6 * 2).rounded() / 2
+                        onChange(h)
+                    }
+                    .onEnded { _ in
+                        dragging = false
+                    }
+            )
         }
+        .frame(height: 44)
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: hours)
+        .animation(.spring(response: 0.25, dampingFraction: 0.7), value: dragging)
     }
 }
