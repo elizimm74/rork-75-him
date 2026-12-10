@@ -71,64 +71,55 @@ struct DayClockScreen: View {
         ZStack {
             Theme.canvas.ignoresSafeArea()
             GeometryReader { geo in
-                VStack(spacing: 0) {
-                    HStack(spacing: 1) {
-                        PhotoView(name: "potential_without", grayscale: true)
-                            .frame(width: geo.size.width / 2, height: geo.size.height).clipped()
-                            .overlay(Color.black.opacity(0.5))
-                        PhotoView(name: "stakes_beach", grayscale: false)
-                            .frame(width: geo.size.width / 2, height: geo.size.height).clipped()
-                    }
-                    Spacer(minLength: 0)
+                HStack(spacing: 2) {
+                    PhotoView(name: "potential_without", grayscale: false)
+                        .frame(width: geo.size.width / 2, height: geo.size.height).clipped()
+                    PhotoView(name: "dream_aesthetic", grayscale: false)
+                        .frame(width: geo.size.width / 2, height: geo.size.height).clipped()
                 }
-                .ignoresSafeArea()
-                LinearGradient(stops: [.init(color: .black.opacity(0.75), location: 0),
-                                       .init(color: .clear, location: 0.22),
-                                       .init(color: .black.opacity(0.1), location: 0.35),
-                                       .init(color: .black.opacity(0.78), location: 0.6),
-                                       .init(color: .black.opacity(0.92), location: 1)],
-                               startPoint: .top, endPoint: .bottom)
-                    .ignoresSafeArea()
             }
+            .ignoresSafeArea()
+            LinearGradient(stops: [.init(color: .black.opacity(0.7), location: 0),
+                                   .init(color: .black.opacity(0.0), location: 0.25),
+                                   .init(color: .black.opacity(0.15), location: 0.4),
+                                   .init(color: .black.opacity(0.9), location: 0.62),
+                                   .init(color: .black, location: 1)],
+                           startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
             VStack(spacing: 0) {
-                VStack(spacing: 0) {
-                    Group { Text("Day 75 ").font(.system(size: 38, weight: .bold)) + Text("comes").font(.system(size: 38, weight: .regular).italic()) + Text("\neither way.").font(.system(size: 38, weight: .bold)) }
-                        .foregroundStyle(.white).multilineTextAlignment(.center).tracking(-0.8)
-                        .shadow(color: .black.opacity(0.5), radius: 8)
-                }
-                .padding(.top, 22)
+                Headline("Day 75 *comes*\n**either way.**", size: 34, color: .white, alignment: .center)
+                    .shadow(color: .black.opacity(0.5), radius: 8)
+                    .padding(.top, 52)
                 Spacer(minLength: 0)
-                HStack(alignment: .top, spacing: 0) {
-                    column("WITHOUT", without, good: false)
-                    Rectangle().fill(Theme.hairline).frame(width: 1, height: 270)
+                HStack(alignment: .top, spacing: 12) {
+                    column("IF NOTHING CHANGES", without, good: false)
                     column("WITH 75 HIM", with, good: true)
                 }
-                .padding(.horizontal, 12)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 14)
 
-
-                Spacer(minLength: 0)
                 ContinueBar(title: "Start today", enabled: true, action: onContinue)
             }
         }
     }
 
     private func column(_ title: String, _ items: [String], good: Bool) -> some View {
-        VStack(spacing: 18) {
-            Text(title).font(.system(size: 14, weight: .heavy)).tracking(2.4)
-                .foregroundStyle(good ? Theme.ink : Color(red: 1, green: 0.5, blue: 0.46))
+        VStack(alignment: .center, spacing: 10) {
+            Text(title).font(.serif(12, weight: .bold)).tracking(1.4)
+                .foregroundStyle(good ? Theme.ink : warn)
                 .shadow(color: .black.opacity(0.6), radius: 3)
-            VStack(alignment: .leading, spacing: good ? 12 : 12) {
-                ForEach(items, id: \.self) { item in
-                    HStack(spacing: 9) {
-                        Circle().fill(good ? Theme.ink : warn).frame(width: 6, height: 6)
-                        Text(item).font(.serif(29, weight: .bold, italic: true))
-                            .foregroundStyle(good ? .white : Color(red: 1, green: 0.42, blue: 0.38))
-                            .minimumScaleFactor(0.7).lineLimit(1)
-                            .shadow(color: .black.opacity(0.85), radius: 4)
-                    }
+            ForEach(items, id: \.self) { item in
+                HStack(alignment: .center, spacing: 7) {
+                    Image(systemName: good ? "checkmark" : "xmark")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(good ? Theme.ink : Theme.ink.opacity(0.65))
+                    Text(item).font(.serif(15, weight: .medium))
+                        .foregroundStyle(good ? Theme.ink : Theme.ink.opacity(0.7))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.center)
                 }
             }
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .center)
     }
 }
