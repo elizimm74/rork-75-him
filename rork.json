@@ -1,0 +1,22 @@
+{
+  "apps": [
+    {
+      "path": "ios-75-him",
+      "settings": {
+        "swiftSibling": false,
+        "iosBundleId": "app.rork.him75.x9p3w6"
+      },
+      "name": "75 Him",
+      "framework": "swift"
+    },
+    {
+      "path": "web-him75-api",
+      "settings": {
+        "kind": "server-only"
+      },
+      "name": "Him75 API",
+      "framework": "web"
+    }
+  ],
+  "$schema": "https://rork.com/schema/rork.json"
+}

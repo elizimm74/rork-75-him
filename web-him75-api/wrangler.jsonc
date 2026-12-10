@@ -1,0 +1,8 @@
+{
+  "name": "web-him75-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-04-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }, { "name": "COMMUNITY", "class_name": "Community" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }, { "tag": "v2", "new_sqlite_classes": ["Community"] }]
+}
